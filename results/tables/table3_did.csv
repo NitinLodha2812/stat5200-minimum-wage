@@ -1,0 +1,41 @@
+"table","row","column","published","replicated","published_se","replicated_se"
+"Table 3","1. FTE before","PA",23.33,23.331,1.35,1.351
+"Table 3","1. FTE before","NJ",20.44,20.439,0.51,0.508
+"Table 3","1. FTE before","NJ-PA",-2.89,-2.892,1.44,1.444
+"Table 3","1. FTE before","low",19.56,19.557,0.77,0.775
+"Table 3","1. FTE before","mid",20.08,20.081,0.84,0.841
+"Table 3","1. FTE before","high",22.25,22.25,1.14,1.136
+"Table 3","1. FTE before","low-high",-2.69,-2.693,1.37,1.375
+"Table 3","1. FTE before","mid-high",-2.17,-2.169,1.41,1.413
+"Table 3","2. FTE after","PA",21.17,21.166,0.94,0.943
+"Table 3","2. FTE after","NJ",21.03,21.027,0.52,0.52
+"Table 3","2. FTE after","NJ-PA",-0.14,-0.138,1.07,1.077
+"Table 3","2. FTE after","low",20.88,20.878,1.01,1.006
+"Table 3","2. FTE after","mid",20.96,20.956,0.76,0.756
+"Table 3","2. FTE after","high",20.21,20.214,1.03,1.025
+"Table 3","2. FTE after","low-high",0.67,0.664,1.44,1.436
+"Table 3","2. FTE after","mid-high",0.75,0.742,1.27,1.273
+"Table 3","3. Change in mean FTE","PA",-2.16,-2.166,1.25,1.226
+"Table 3","3. Change in mean FTE","NJ",0.59,0.588,0.54,0.473
+"Table 3","3. Change in mean FTE","NJ-PA",2.76,2.754,1.36,1.306
+"Table 3","3. Change in mean FTE","low",1.32,1.321,0.95,0.814
+"Table 3","3. Change in mean FTE","mid",0.87,0.875,0.84,0.674
+"Table 3","3. Change in mean FTE","high",-2.04,-2.036,1.14,0.985
+"Table 3","3. Change in mean FTE","low-high",3.36,3.357,1.48,1.276
+"Table 3","3. Change in mean FTE","mid-high",2.91,2.911,1.41,1.191
+"Table 3","4. Change, balanced sample","PA",-2.28,-2.283,1.25,1.253
+"Table 3","4. Change, balanced sample","NJ",0.47,0.467,0.48,0.481
+"Table 3","4. Change, balanced sample","NJ-PA",2.75,2.75,1.34,1.342
+"Table 3","4. Change, balanced sample","low",1.21,1.205,0.82,0.822
+"Table 3","4. Change, balanced sample","mid",0.71,0.71,0.69,0.686
+"Table 3","4. Change, balanced sample","high",-2.16,-2.157,1.01,1.007
+"Table 3","4. Change, balanced sample","low-high",3.36,3.362,1.3,1.3
+"Table 3","4. Change, balanced sample","mid-high",2.87,2.867,1.22,1.219
+"Table 3","5. Change, temporarily closed = 0","PA",-2.28,-2.283,1.25,1.253
+"Table 3","5. Change, temporarily closed = 0","NJ",0.23,0.226,0.49,0.491
+"Table 3","5. Change, temporarily closed = 0","NJ-PA",2.51,2.509,1.35,1.346
+"Table 3","5. Change, temporarily closed = 0","low",0.9,0.897,0.87,0.87
+"Table 3","5. Change, temporarily closed = 0","mid",0.49,0.494,0.69,0.693
+"Table 3","5. Change, temporarily closed = 0","high",-2.39,-2.39,1.02,1.019
+"Table 3","5. Change, temporarily closed = 0","low-high",3.29,3.287,1.34,1.34
+"Table 3","5. Change, temporarily closed = 0","mid-high",2.88,2.884,1.23,1.233

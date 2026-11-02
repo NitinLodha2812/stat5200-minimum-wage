@@ -1,0 +1,25 @@
+Stores by state:
+
+ PA  NJ 
+ 79 331 
+
+Mean (standard deviation) by state:
+                         PA            NJ          
+FTE employment, Feb 1992 23.33 (11.86) 20.44 (9.11)
+FTE employment, Nov 1992 21.17 (8.28)  21.03 (9.29)
+Starting wage, Feb 1992  4.63 (0.35)   4.61 (0.35) 
+Starting wage, Nov 1992  4.62 (0.36)   5.08 (0.10) 
+Price of meal, Feb 1992  3.04 (0.60)   3.35 (0.64) 
+Hours open, Feb 1992     14.53 (2.95)  14.42 (2.78)
+
+Mean FTE employment:
+          PA    NJ
+before 23.33 20.44
+after  21.17 21.03
+
+Difference in differences = 2.75 
+
+Table 4 check with 357 stores
+                    Estimate Std. Error
+no_controls             2.33       1.19
+chain_and_ownership     2.30       1.20

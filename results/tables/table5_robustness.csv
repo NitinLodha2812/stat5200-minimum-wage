@@ -1,0 +1,37 @@
+"table","row","column","published","replicated","published_se","replicated_se"
+"Table 5","1. Base specification","Change: NJ dummy",2.3,2.304,1.19,1.196
+"Table 5","1. Base specification","Change: wage gap",14.92,14.916,6.21,6.205
+"Table 5","1. Base specification","Proportional: NJ dummy",0.05,0.05,0.05,0.051
+"Table 5","1. Base specification","Proportional: wage gap",0.34,0.337,0.26,0.263
+"Table 5","2. Temporarily closed stores as closed","Change: NJ dummy",2.2,2.028,1.21,1.219
+"Table 5","2. Temporarily closed stores as closed","Change: wage gap",14.42,14.424,6.31,6.312
+"Table 5","2. Temporarily closed stores as closed","Proportional: NJ dummy",0.04,0.035,0.05,0.052
+"Table 5","2. Temporarily closed stores as closed","Proportional: wage gap",0.34,0.345,0.27,0.271
+"Table 5","3. Exclude managers from employment","Change: NJ dummy",2.34,2.342,1.17,1.166
+"Table 5","3. Exclude managers from employment","Change: wage gap",14.69,14.69,6.05,6.053
+"Table 5","3. Exclude managers from employment","Proportional: NJ dummy",0.05,0.054,0.07,0.058
+"Table 5","3. Exclude managers from employment","Proportional: wage gap",0.28,0.395,0.34,0.302
+"Table 5","4. Part-time = 0.4 x full-time","Change: NJ dummy",2.34,2.34,1.2,1.2
+"Table 5","4. Part-time = 0.4 x full-time","Change: wage gap",15.23,15.233,6.23,6.23
+"Table 5","4. Part-time = 0.4 x full-time","Proportional: NJ dummy",0.06,0.059,0.06,0.055
+"Table 5","4. Part-time = 0.4 x full-time","Proportional: wage gap",0.3,0.411,0.33,0.284
+"Table 5","5. Part-time = 0.6 x full-time","Change: NJ dummy",2.27,2.268,1.21,1.207
+"Table 5","5. Part-time = 0.6 x full-time","Change: wage gap",14.6,14.598,6.26,6.264
+"Table 5","5. Part-time = 0.6 x full-time","Proportional: NJ dummy",0.04,0.042,0.06,0.048
+"Table 5","5. Part-time = 0.6 x full-time","Proportional: wage gap",0.17,0.277,0.29,0.249
+"Table 5","6. Exclude NJ shore stores","Change: NJ dummy",2.58,2.585,1.19,1.195
+"Table 5","6. Exclude NJ shore stores","Change: wage gap",16.88,16.885,6.36,6.367
+"Table 5","6. Exclude NJ shore stores","Proportional: NJ dummy",0.06,0.055,0.05,0.051
+"Table 5","6. Exclude NJ shore stores","Proportional: wage gap",0.42,0.417,0.27,0.274
+"Table 5","7. Controls for wave 2 interview week","Change: NJ dummy",2.27,2.252,1.2,1.199
+"Table 5","7. Controls for wave 2 interview week","Change: wage gap",15.79,15.745,6.24,6.207
+"Table 5","7. Controls for wave 2 interview week","Proportional: NJ dummy",0.05,0.049,0.05,0.051
+"Table 5","7. Controls for wave 2 interview week","Proportional: wage gap",0.4,0.374,0.26,0.263
+"Table 5","8. Exclude stores called more than twice","Change: NJ dummy",2.41,2.419,1.28,1.286
+"Table 5","8. Exclude stores called more than twice","Change: wage gap",14.08,14.08,7.11,7.111
+"Table 5","8. Exclude stores called more than twice","Proportional: NJ dummy",0.05,0.054,0.05,0.053
+"Table 5","8. Exclude stores called more than twice","Proportional: wage gap",0.31,0.309,0.29,0.292
+"Table 5","9. Weight by initial employment","Proportional: NJ dummy",0.13,0.125,0.05,0.049
+"Table 5","9. Weight by initial employment","Proportional: wage gap",0.81,0.813,0.26,0.263
+"Table 5","12. Pennsylvania stores only","Change: wage gap",-0.3,-0.304,22,22.003
+"Table 5","12. Pennsylvania stores only","Proportional: wage gap",-0.33,-0.33,0.74,0.741

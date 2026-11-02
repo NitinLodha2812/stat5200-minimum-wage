@@ -1,0 +1,164 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+\usetheme[progressbar=frametitle]{metropolis}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\graphicspath{{../results/figures/}}
+\setbeamertemplate{frame footer}{Nitin Lodha \quad STAT 5200 replication}
+
+\title{Minimum Wages and Employment}
+\subtitle{Replicating Card and Krueger (1994, \textit{American Economic Review})}
+\author{Nitin Lodha}
+\institute{STAT 5200 \quad University of Pennsylvania}
+\date{November 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{frame}{The question}
+\begin{itemize}
+  \item Does raising the minimum wage cost jobs?
+  \item The textbook model says yes. If labor costs more, firms hire less.
+  \item On April 1, 1992 New Jersey raised its minimum wage from \$4.25 to \$5.05, an increase of 19 percent.
+  \item Pennsylvania next door stayed at \$4.25.
+  \item Card and Krueger compare fast-food jobs in the two states before and after the increase.
+  \item \textbf{Their answer:} no job loss. If anything New Jersey jobs grew.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{The data}
+\begin{itemize}
+  \item Phone survey of 410 Burger King, KFC, Roy Rogers and Wendy's restaurants
+  \item 331 in New Jersey and 79 in eastern Pennsylvania
+  \item Wave 1 in February and March 1992, before the increase
+  \item Wave 2 in November and December 1992, after it, with 99.8 percent of stores reached again
+  \item Main outcome is full-time equivalent (FTE) employment, equal to full-timers plus managers plus half of the part-timers
+  \item The data are public on David Card's website, so the whole paper can be rerun from scratch
+\end{itemize}
+\end{frame}
+
+\begin{frame}{The law really changed wages}
+\centering
+\includegraphics[width=\textwidth]{figure1_wages_wide.pdf}
+
+\footnotesize My replication of their Figure 1. By November about 90 percent of New Jersey stores pay exactly \$5.05.
+\end{frame}
+
+\begin{frame}{Empirical strategy}
+\textbf{Difference in differences.} Compare the change in New Jersey with the change in Pennsylvania.
+\[
+\Delta E_i = a + b X_i + c \, NJ_i + \varepsilon_i
+\]
+\textbf{Wage gap version.} Use how much each store had to raise its wage.
+\[
+\Delta E_i = a' + b' X_i + c' \, GAP_i + \varepsilon_i'
+\qquad
+GAP_i = \frac{5.05 - W_{1i}}{W_{1i}} \text{ for NJ stores below \$5.05}
+\]
+\begin{itemize}
+  \item $\Delta E_i$ is the change in FTE employment at store $i$ and $X_i$ holds chain and ownership dummies
+  \item Pennsylvania stores and New Jersey stores already paying \$5.05 have $GAP_i = 0$
+\end{itemize}
+\end{frame}
+
+\begin{frame}{The main result in one picture}
+\centering
+\includegraphics[height=0.64\textheight]{figure2_did.pdf}
+
+\footnotesize Pennsylvania fell by 2.2 workers per store. New Jersey rose by 0.6. The difference is 2.75 workers, about 13 percent.
+\end{frame}
+
+\begin{frame}{Table 3 replicated: published / mine}
+\centering
+\resizebox{\textwidth}{!}{\input{../results/tables/table3_key.tex}}
+
+\vspace{1em}
+\begin{itemize}
+  \item All 40 estimates in Table 3 match the paper to within 0.01
+  \item The \$4.25 stores in New Jersey gained jobs and the \$5.00 and up stores lost about as many as Pennsylvania
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Table 4 replicated: regressions for the change in FTE}
+\centering
+\resizebox{\textwidth}{!}{\input{../results/tables/table4.tex}}
+
+\vspace{1em}
+\begin{itemize}
+  \item Models (i) to (iv) match exactly on 357 stores. Model (v) gives 11.98 versus 11.91
+  \item Robust standard errors are a bit larger but every conclusion stays the same
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Robustness and prices: published / mine}
+\centering
+\resizebox{0.62\textwidth}{!}{\input{../results/tables/robustness_prices.tex}}
+
+\vspace{0.5em}
+\small
+\begin{itemize}
+  \item The employment effect survives every check in Table 5 that the public data allow
+  \item Meal prices rose about 4 percent faster in New Jersey, so part of the cost was passed on to customers
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Scorecard}
+\begin{columns}[T]
+\column{0.42\textwidth}
+\centering
+\includegraphics[height=0.66\textheight]{figure3_scorecard.pdf}
+
+\scriptsize Every estimate from Tables 3, 4, 5 and 7. Dots on the line match.
+\column{0.58\textwidth}
+\centering
+\resizebox{0.8\textwidth}{!}{\input{../results/tables/scorecard.tex}}
+
+\vspace{0.5em}
+\raggedright\scriptsize
+\textbf{What did not match}
+\begin{itemize}
+  \item Table 2 shares at exactly \$4.25 or \$5.05 (off by 2 to 4 points)
+  \item Table 5 one row and three proportional models
+  \item Table 6 wage gap columns, which are very noisy
+  \item Table 5 rows 10 and 11 need zip codes that the public file does not have
+\end{itemize}
+\textbf{None of these change the main conclusion}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Lessons from replicating}
+\small
+\begin{itemize}
+  \item \textbf{Small choices matter.} Closed stores count as zero jobs and the proportional change is set to $-1$ for them.
+  \item \textbf{Definitions hide in footnotes.} The interview week dummies only matched once I used 7 day blocks from November 5.
+  \item \textbf{Public data can differ from the authors' file.} Some Table 2 shares do not match even with the right definitions.
+  \item \textbf{Standard errors.} Clustering by store gives slightly smaller errors for the change in means. Robust errors in the regressions are slightly larger.
+  \item \textbf{Reproducible code helps.} One script rebuilds every table and figure from the raw data.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{How this shapes my project}
+\small
+\begin{itemize}
+  \item \textbf{My question.} California raised the fast-food minimum wage to \$20 on April 1, 2024. Did it cost jobs?
+  \item Same question and same industry as Card and Krueger, but a far bigger increase. \$20 is about 69 percent of the median full-time wage in California.
+  \item \textbf{Data.} BLS county data (QCEW) for fast-food and full-service restaurants from 2019 to 2026
+  \item \textbf{First look.} Against other states, California fast-food jobs fell 3.1 percent. But full-service restaurants, which the law does not cover, fell 2.9 percent too. The triple difference is only $-0.2$ percent.
+  \item \textbf{Plan.} DiD, synthetic control and a triple difference, using the same logic as Card and Krueger's within-state comparison
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Takeaways}
+\begin{itemize}
+  \item The main results of Card and Krueger (1994) replicate almost exactly from the public data
+  \item The 19 percent minimum wage increase did not reduce fast-food jobs in New Jersey
+  \item Small gaps come from footnote level choices and possibly a different data file
+  \item The paper's key idea of comparing affected and unaffected stores in the same market is the backbone of my California project
+\end{itemize}
+\vspace{1em}
+\centering
+Code and data: \texttt{github.com/NitinLodha2812/stat5200-minimum-wage}
+\end{frame}
+
+\end{document}

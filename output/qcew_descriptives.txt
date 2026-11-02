@@ -1,0 +1,17 @@
+States per industry and quarter: 51 
+Quarters: 2019 to 2026 
+
+California versus the other states (US = 49 states plus DC):
+                         CA_2023Q2 CA_2025Q2 CA_pct US_2023Q2 US_2025Q2 US_pct
+Fast-food employment        571821    556525   -2.7   4078204   4095358    0.4
+Fast-food weekly wage          513       587   14.2       420       448    6.6
+Fast-food establishments     33039     34309    3.8    230037    235125    2.2
+Full-service employment     618766    604206   -2.4   4785910   4811916    0.5
+Full-service weekly wage       679       710    4.6       555       587    5.8
+
+DiD in log employment x 100, fast food: -3.13 
+DiD in log employment x 100, full service: -2.92 
+Triple difference x 100: -0.21 
+DiD in log fast-food weekly wage x 100: 6.9 
+
+California counties with fast-food data in 2025Q2: 54 of 57 

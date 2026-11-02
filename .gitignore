@@ -1,0 +1,20 @@
+.DS_Store
+.Rhistory
+.RData
+.Rproj.user/
+presentation/*.aux
+presentation/*.log
+presentation/*.nav
+presentation/*.out
+presentation/*.snm
+presentation/*.toc
+presentation/*.vrb
+
+# speaker script (not part of the repository)
+presentation/speaker_script.tex
+presentation/speaker_script.pdf
+
+# LaTeX build files for the report
+report/*.aux
+report/*.log
+report/*.out
