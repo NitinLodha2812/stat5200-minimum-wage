@@ -1,0 +1,123 @@
+
+===== 01_build_panel.R =====
+State panel: 2958 rows, 51 areas (50 states and DC), 29 quarters from 2019Q1 to 2026Q1 
+Suppressed state rows: 0 
+California county panel: 3334 rows, 58 counties, 181 suppressed rows
+
+===== 02_descriptives.R =====
+Table 1. 2023Q3 levels and percent change to 2025Q3 (US = other 49 states and DC)
+    industry  variable ca_2023q3 ca_change us_2023q3 us_change
+    fastfood       emp  574381.3   -3.1846 4091149.3  -0.17011
+    fastfood    estabs   33364.0    3.7645  231173.0   2.04349
+    fastfood wkly_wage     521.3   14.0340     427.0   7.44291
+ fullservice       emp  620829.3   -3.3220 4804657.7  -0.01882
+ fullservice    estabs   30688.0    0.7267  232322.0   0.97494
+ fullservice wkly_wage     679.1    5.5466     559.5   6.81050
+
+===== 03_event_study.R =====
+Table 2. California minus other states, log points x 100, base 2023Q3, sample 2022Q1 to 2026Q1
+                  outcome   post anticipation p_perm p_perm_std placebo_sd
+     Fast-food employment -2.886       -0.691 0.1765     0.0392       2.53
+  Full-service employment -3.239       -1.646 0.1765     0.1765       2.31
+        Triple difference  0.353        0.955 0.9412     0.9412       3.44
+    Fast-food weekly wage  5.505       -0.782 0.0588     0.0784       2.29
+ Full-service weekly wage -1.022       -0.639 0.3922     0.0588       1.16
+ Fast-food establishments  1.484        0.163 0.6275     0.1765       3.16
+ rmse_pre
+    0.316
+    1.325
+    1.319
+    1.444
+    0.291
+    0.493
+
+Implied own-wage elasticity (employment effect / wage effect): -0.52 
+
+===== 04_synthetic_control.R =====
+Table 3. Synthetic control, mean gap over 2024Q2 to 2026Q1 (log points x 100)
+                 outcome       pre_period   post p_post rmspe_pre p_ratio
+    Fast-food employment 2022Q1 to 2023Q3 -3.811 0.0784  5.86e-03  0.2549
+    Fast-food employment 2019Q1 to 2023Q3 -3.433 0.1373  3.07e-01  0.1176
+ Full-service employment 2022Q1 to 2023Q3 -1.162 0.5490  1.42e-02  0.3137
+ Full-service employment 2019Q1 to 2023Q3 -0.878 0.7451  1.51e+00  0.8627
+       Triple difference 2022Q1 to 2023Q3 -1.465 0.6078  7.09e-09  0.0784
+       Triple difference 2019Q1 to 2023Q3 -2.398 0.4118  8.66e-01  0.4706
+   Fast-food weekly wage 2022Q1 to 2023Q3  7.689 0.0392  1.97e-01  0.3725
+   Fast-food weekly wage 2019Q1 to 2023Q3  6.280 0.0392  9.44e-01  0.1176
+
+Weights:
+Fast-food employment | 2022Q1 to 2023Q3 | PA 51% RI 18% DC 17% KY 6% HI 5% LA 4%
+Fast-food employment | 2019Q1 to 2023Q3 | WY 22% HI 17% SD 17% DC 14% TX 11% UT 10% NJ 6% FL 3%
+Full-service employment | 2022Q1 to 2023Q3 | CT 34% OR 22% WV 18% IN 16% VT 9%
+Full-service employment | 2019Q1 to 2023Q3 | NM 48% HI 16% DC 13% NV 12% OR 12%
+Triple difference | 2022Q1 to 2023Q3 | OR 11% VT 9% MT 9% ID 7% AZ 6% LA 6% MI 5% MS 5% AL 4% UT 4% NM 4% NE 4% OK 4% SD 4% FL 3% IN 3% IL 2% GA 2% WV 2%
+Triple difference | 2019Q1 to 2023Q3 | NM 55% HI 19% OR 12% DE 7% DC 6%
+Fast-food weekly wage | 2022Q1 to 2023Q3 | NY 28% AR 27% SD 24% OK 14% OR 7%
+Fast-food weekly wage | 2019Q1 to 2023Q3 | SC 43% OR 40% AR 9% TX 8%
+
+===== 05_county_bite.R =====
+Counties with complete data: 46 
+Bite range (10 percent units): -3.32 2.54   employment-weighted SD: 0.91 
+Table 4. Effect of a 10 percent lower 2023 fast-food wage (log points x 100), county clusters
+                 outcome                          spec    post    se
+   Fast-food weekly wage                      weighted  2.1346 0.162
+   Fast-food weekly wage                    unweighted  1.9859 0.235
+   Fast-food weekly wage weighted, pre-trend projected  2.3120 0.779
+    Fast-food employment                      weighted -1.4366 0.394
+    Fast-food employment                    unweighted -2.0983 0.575
+    Fast-food employment weighted, pre-trend projected  0.3516 0.452
+ Full-service employment                      weighted -0.0597 0.516
+ Full-service employment                    unweighted  0.1439 0.900
+ Full-service employment weighted, pre-trend projected  3.0519 0.772
+       Triple difference                      weighted -1.3769 0.707
+       Triple difference                    unweighted -2.2422 1.080
+       Triple difference weighted, pre-trend projected -2.7003 0.923
+ trend_per_year counties t_stat
+             NA       46 13.208
+             NA       46  8.445
+        -0.0747       46  2.970
+             NA       46 -3.649
+             NA       46 -3.652
+        -0.7529       46  0.778
+             NA       46 -0.116
+             NA       46  0.160
+        -1.3102       46  3.952
+             NA       46 -1.948
+             NA       46 -2.076
+         0.5572       46 -2.926
+
+Implied own-wage elasticities (weighted, unweighted, pre-trend projected): -0.67 -1.06 0.15 
+
+
+===== 06_robustness.R =====
+Table 5. Robustness, California minus comparison states (log points x 100)
+                                    spec post.Fast-food employment
+                      Main specification                   -2.8863
+                  No seasonal adjustment                   -2.7543
+                       Unweighted states                   -2.9517
+ 22 states with no minimum wage increase                   -2.8878
+                     Base quarter 2024Q1                   -2.7328
+      Adds 2019 (2020 and 2021 left out)                   -2.2940
+          California pre-trend projected                   -3.1653
+  Placebo law in 2022Q4 (data to 2023Q3)                    0.0654
+ p_perm.Fast-food employment post.Triple difference p_perm.Triple difference
+                       0.176                  0.353                    0.941
+                       0.216                  0.344                    0.941
+                       0.157                  0.253                    0.961
+                       0.174                  0.678                    0.739
+                       0.176                  0.141                    0.980
+                       0.431                  2.021                    0.412
+                       0.255                 -3.173                    0.412
+                       0.961                  1.318                    0.451
+ post.Fast-food weekly wage p_perm.Fast-food weekly wage
+                       5.51                       0.0588
+                       5.44                       0.0588
+                       5.45                       0.0588
+                       6.84                       0.0435
+                       5.68                       0.0392
+                       5.32                       0.0588
+                       9.19                       0.0392
+                      -1.50                       0.1765
+
+===== 07_latex_tables.R =====
+Wrote LaTeX tables to /Users/nitinlodha/Desktop/STAT5200/HW4/project/results/project/tables 

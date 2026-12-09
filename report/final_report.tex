@@ -1,0 +1,261 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\captionsetup{font=small,labelfont=bf}
+\setlist{itemsep=2pt,topsep=3pt}
+\setlength{\parskip}{4pt}
+\graphicspath{{../results/project/figures/}}
+\newcommand{\tabdir}{../results/project/tables}
+\ifdefined\pennid\else\def\pennid{}\fi
+
+\title{Did California's \$20 Fast-Food Minimum Wage Cost Jobs?\\ The Answer Depends on the Comparison}
+\author{Nitin Lodha\ifx\pennid\empty\else\\ Penn ID \pennid\fi\\ STAT 5200 Final Project\\ University of Pennsylvania}
+\date{December 9, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent On April 1, 2024 California raised the minimum wage at large fast-food chains from \$16 to \$20 an hour. I use public BLS data on every state from 2019 to 2026Q1 to ask whether this cost fast-food jobs and how much the answer depends on the comparison group. Fast-food weekly wages rose about 5.5 to 7.7 percent more in California than elsewhere. Against the other states fast-food employment fell about 2.9 percent with flat pre-trends. But one in six placebo states shows a change at least as large. And California's full-service restaurants, which the law does not cover, fell by the same amount. So a triple difference that uses them as the control is close to zero. Inside California the counties where the new wage bit hardest saw much larger wage gains. They also lost more fast-food jobs, but they were already losing them before the law. The data fit a job loss anywhere between zero and about 3 percent. Most of the disagreement in recent studies comes from the choice of comparison.
+\end{abstract}
+
+\section{Introduction}
+
+California's AB 1228 was signed on September 28, 2023. From April 1, 2024 it set a \$20 minimum wage for limited-service restaurants that belong to chains with more than 60 locations nationwide. The state minimum wage at the time was \$16, so the law raised the wage floor for these workers by 25 percent. The new wage is about 69 percent of the state's median full-time wage (Sosinskiy and Reich 2026). That is well above the level of about 59 percent up to which Cengiz et al.\ (2019) find no loss of low-wage jobs in the United States. So the policy tests the minimum wage in new territory and the question of whether it cost jobs matters for other states and cities that are considering sector minimum wages.
+
+The question has a long history. Card and Krueger (1994) compared fast-food restaurants in New Jersey and Pennsylvania and found no job loss after New Jersey raised its minimum wage. Neumark and Wascher (2000) disputed this with payroll data. Dube, Lester and Reich (2010) argued that nearby counties make better controls than distant states. For California the recent studies again disagree. Clemens, Edwards, Meer and Nguyen (2025) use the same public data as I do and find that fast-food employment fell by about 3 percent relative to the rest of the country. Sosinskiy and Reich (2026) use full-service restaurants and other controls and find no job loss. Dube (2026) builds a synthetic California and finds an effect near zero. Melo, Neumark, Sigaud and Wagner (2026) use establishment data and find losses only among smaller chains. I replicated Clemens et al.\ for this course and their numbers reproduce. But my replication also showed that their answer moves a lot when the comparison group changes.
+
+My question is therefore \textbf{how much of the disagreement comes from the comparison group}. I add to the literature in three ways. First I run every main design on one public data set with the same sample through 2026Q1, which gives two full years after the policy. Second I use inference built for a single treated state. California is one state, so standard clustered errors do not work (Conley and Taber 2011). I use placebo-in-space permutation tests throughout. Third I add a design inside California. Counties where fast-food workers earned less before the law faced a bigger required raise. This follows the ``bite'' idea of Card (1992) and gives 46 units with a strong first stage.
+
+\section{Data}
+
+I use the Quarterly Census of Employment and Wages (QCEW) from the Bureau of Labor Statistics. The QCEW counts every job covered by unemployment insurance, so it is close to a census of private employment. I downloaded the quarterly files for limited-service restaurants (NAICS 722513, which I call fast food) and full-service restaurants (NAICS 722511) from 2019Q1 to 2026Q1 on October 26, 2026. That is 58 files. For each state and quarter I use private employment (the average of the three monthly counts), the number of establishments and total wages. The average weekly wage is total wages divided by employment and by 13 weeks. My state panel has all 50 states and DC with no suppressed cells. For the county design I use California counties with fast-food and full-service data in every quarter. That gives 46 of 58 counties and they hold about 99 percent of the state's fast-food jobs.
+
+Table~\ref{tab:desc} compares California with the other states in 2023Q3 and two years later in the same season. California's fast-food employment fell 3.2 percent while it was flat elsewhere. Fast-food weekly wages rose 14.0 percent in California against 7.4 percent elsewhere. But full-service employment in California also fell 3.3 percent and full-service wages there rose less than elsewhere. Figure~\ref{fig:trends} shows the full series. California has its own seasonal pattern. Compared with other states it has relatively more jobs in the first and fourth quarters. So I remove each state's quarter-of-year pattern before the analysis (Section 3).
+
+\begin{table}[H]
+\centering
+\small
+\caption{California and the other states before and after the \$20 wage}
+\label{tab:desc}
+\begin{tabular}{lrrrr}
+\toprule
+ & \multicolumn{2}{c}{California} & \multicolumn{2}{c}{Other 49 states and DC} \\
+\cmidrule(lr){2-3} \cmidrule(lr){4-5}
+ & 2023Q3 & Change to 2025Q3 & 2023Q3 & Change to 2025Q3 \\
+\midrule
+\input{\tabdir/table1_descriptives.tex}
+\bottomrule
+\end{tabular}
+\par\smallskip
+\parbox{0.92\textwidth}{\footnotesize QCEW private sector, not seasonally adjusted. Employment is the average of the three monthly counts. Other states are added up.}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figure1_trends.pdf}
+\caption{California (solid) and the other states (dashed), index 2023Q3 = 100, not seasonally adjusted. The dotted lines mark the signing of the law (end of 2023Q3) and the start of the \$20 wage (2024Q2).}
+\label{fig:trends}
+\end{figure}
+
+The main weakness of these data is that NAICS 722513 does not match the law. It includes independent restaurants and small chains that the law does not cover. It leaves out covered chains filed under other codes such as coffee and snack shops (722515). So the treatment is measured with noise and the estimates are likely biased toward zero. The weekly wage also mixes the hourly wage with hours worked. If employers cut hours the weekly wage understates the rise in the hourly wage.
+
+\section{Models}
+
+All outcomes are logs multiplied by 100, so a coefficient of $-2$ means about 2 percent. Before estimation I remove each unit's seasonal pattern. For each state I regress the outcome on year dummies and quarter dummies over 2019 and 2022Q1 to 2023Q3 (the pandemic years are left out). Then I subtract the estimated quarter effects. The main sample runs from 2022Q1 to 2026Q1. The base quarter is 2023Q3, the last quarter before the law was signed. Quarters 2023Q4 and 2024Q1 come after the signing but before the new wage, so I treat them as an anticipation period. The post period is 2024Q2 to 2026Q1.
+
+\textbf{Difference in differences.} For state $s$ in quarter $t$ the event study is
+\begin{equation}
+y_{st} = \alpha_s + \delta_t + \sum_{k \neq \text{2023Q3}} \beta_k \, \mathbf{1}[s = \text{CA}] \, \mathbf{1}[t = k] + \varepsilon_{st}.
+\end{equation}
+The state effects $\alpha_s$ absorb fixed differences and the quarter effects $\delta_t$ absorb national shocks. Each $\beta_k$ is the gap between California and the other states in quarter $k$ relative to 2023Q3. The coefficients before 2023Q3 test for pre-trends. The pooled version replaces the event dummies with two indicators,
+\begin{equation}
+y_{st} = \alpha_s + \delta_t + \beta^{A} \, \text{CA}_s \times \text{Ant}_t + \beta \, \text{CA}_s \times \text{Post}_t + \varepsilon_{st},
+\end{equation}
+so $\beta$ compares the post period with the whole pre period. I weight each state by its 2023Q3 fast-food employment so that the comparison is close to the rest of the country added up. The identifying assumption is that without the law California would have followed the same path as the other states.
+
+\textbf{Triple difference.} I repeat (1) and (2) with the outcome $\log(\text{fast food}) - \log(\text{full service})$. Full-service restaurants are not covered. If California restaurants as a whole faced a shock that other states did not, the triple difference removes it. The cost is that it also removes any spillover of the law onto full-service restaurants.
+
+\textbf{Inference with one treated state.} Clustered standard errors need many treated clusters. Here there is one. So I give the treatment to each of the other 50 states in turn with the remaining 49 as its control and re-estimate $\beta$. The permutation p-value is $p = \big(1 + \sum_j \mathbf{1}[|\hat\beta_j| \geq |\hat\beta_{\text{CA}}|]\big)/51$. Small states have much noisier series than California, which makes this test conservative (Ferman and Pinto 2019). So I also report a studentized version where each state's $\hat\beta$ is divided by the root mean square of its own pre-period event-study coefficients.
+
+\textbf{Synthetic control.} Following Abadie, Diamond and Hainmueller (2010) I build a synthetic California as a weighted average of the other states. The weights are nonnegative, sum to one and minimize the squared gap between California and the weighted average over the pre-period. I solve this with quadratic programming. I use two pre-periods, 2022Q1 to 2023Q3 and 2019Q1 to 2023Q3. The second includes the pandemic but gives more quarters to fit. The effect is the average gap from 2024Q2 to 2026Q1. Inference again uses placebo states, both on the gap and on the ratio of post to pre fit error.
+
+\textbf{County bite design.} Inside California every county got the same law but not the same push. For county $c$ let $w_c$ be its fast-food weekly wage over 2023Q1 to 2023Q3 and define the bite $B_c = (\overline{\log w} - \log w_c)/0.1$. So $B_c = 1$ means a county whose fast-food wage was 10 percent below the state average. The model is
+\begin{equation}
+y_{ct} = \alpha_c + \delta_t + \theta^{A} B_c \times \text{Ant}_t + \theta \, B_c \times \text{Post}_t + u_{ct},
+\end{equation}
+weighted by county fast-food employment with standard errors clustered by county (46 clusters). If the law cost jobs, $\theta$ should be negative for fast-food employment and positive for wages. In a third version I add a bite-specific linear trend $\lambda B_c (t - \text{2023Q3})$ and a separate dummy for each quarter after 2023Q3. Then the trend is fit on the pre-period only and the post estimate is the average gap from the projected trend.
+
+\section{Results}
+
+All code, data and documentation to replicate these results are in this GitHub repository:
+\begin{center}\url{https://github.com/NitinLodha2812/stat5200-minimum-wage}\end{center}
+One command (\texttt{Rscript code/project/00\_run\_all.R}) rebuilds every table and figure from the raw BLS files in a few seconds.
+
+\subsection{California against the other states}
+
+Table~\ref{tab:did} reports the pooled estimates and Figure~\ref{fig:event} the event studies. The first stage is clear. Fast-food weekly wages rose 5.5 log points more in California than elsewhere and the event study jumps to 6 points in 2024Q2 exactly when the \$20 wage started and stays between about 5 and 8 points. Only two placebo states have a change this large (p = 0.06). The rise is much smaller than the 25 percent jump in the wage floor. That is expected because many workers already earned more than \$16 and managers are in the average too.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Difference in differences, California minus the other states}
+\label{tab:did}
+\begin{tabular}{lccccc}
+\toprule
+ & & & Permutation & Studentized & Pre-period \\
+Outcome & Post & Anticipation & p-value & p-value & RMSE \\
+\midrule
+\input{\tabdir/table2_did.tex}
+\bottomrule
+\end{tabular}
+\par\smallskip
+\parbox{0.95\textwidth}{\footnotesize Log points times 100, seasonally adjusted, base 2023Q3, sample 2022Q1 to 2026Q1, 50 states and DC. Post is 2024Q2 to 2026Q1 and anticipation is 2023Q4 to 2024Q1. States are weighted by 2023Q3 fast-food employment. P-values come from giving the treatment to each of the 50 other states. The studentized p-value divides each estimate by the state's pre-period RMSE, the root mean square of its pre-2023Q3 event-study coefficients.}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\textwidth]{figure2_event_study.pdf}
+\caption{Event studies for California (dots) with the 5th to 95th percentile range of the 50 placebo states (shaded). Log points times 100 relative to 2023Q3.}
+\label{fig:event}
+\end{figure}
+
+Fast-food employment fell 2.9 log points relative to the other states. The pre-period is flat. Before the signing the event-study coefficients all lie within 0.7 points of zero and the pre-period RMSE is only 0.32. The drop starts in the anticipation period and reaches about 3.5 points in 2025. Taken at face value this matches Clemens et al.\ and implies an own-wage elasticity of $-2.89/5.51 = -0.52$. But the permutation test does not reject. California ranks 9th of 51 in absolute size (p = 0.18), and the placebo estimates have a standard deviation of 2.5 points. Figure~\ref{fig:placebo} shows the full distribution. Swings of 3 percent in state fast-food employment over two years are common. The studentized test rejects (p = 0.04) because California's series is far smoother than that of small states. So the evidence against zero is moderate and depends on how much one trusts the small placebo states.
+
+The comparison with full-service restaurants changes the picture. Their employment in California fell 3.2 points, as much as fast food. Their wages did not rise (the estimate is $-1.0$). So the full-service decline is hard to blame on wage spillovers from the law. It looks more like a California-wide slowdown in restaurants. The triple difference is $+0.35$ with p = 0.94 and its event study is flat after the policy. There is one catch. Full-service employment in California was already falling relative to other states during 2022 (Figure~\ref{fig:event}). So it is not a perfect control either.
+
+\subsection{Synthetic California}
+
+Table~\ref{tab:synth} reports the synthetic control results and Figure~\ref{fig:synth} plots the main fit. The synthetic estimates of the fast-food employment effect are a little larger, at $-3.8$ and $-3.4$, with placebo p-values of 0.08 and 0.14. The wage effect is $+7.7$ and $+6.3$ and only one placebo state is as large (p = 0.04). For full-service employment the synthetic control finds only about $-1$. This is because it picks donor states whose full-service jobs were also falling in 2022. As a result the synthetic triple difference is $-1.5$ to $-2.4$ with p-values of 0.61 and 0.41. Two warnings apply. With only seven pre-period quarters and 50 donors the short-window fits are nearly perfect, which is a sign of overfitting (Abadie 2021). The donor weights also change completely with the fitting window. Pennsylvania gets half the weight in one fit and none in the other.
+
+\begin{table}[H]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\caption{Synthetic control, average gap over 2024Q2 to 2026Q1}
+\label{tab:synth}
+\begin{tabular}{llccccl}
+\toprule
+ & & & Placebo p & Placebo p & Pre & \\
+Outcome & Fit from & Gap & (gap) & (RMSPE ratio) & RMSPE & Largest donors \\
+\midrule
+\input{\tabdir/table3_synthetic_control.tex}
+\bottomrule
+\end{tabular}
+\par\smallskip
+\parbox{0.95\textwidth}{\footnotesize Log points times 100 relative to 2023Q3, seasonally adjusted. The fit runs from the quarter shown to 2023Q3. Donors are the other 49 states and DC. Weights are nonnegative and sum to one.}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{figure4_synthetic.pdf}
+\caption{California (solid) and synthetic California (dashed), pre-period 2022Q1 to 2023Q3. Log points times 100 relative to 2023Q3.}
+\label{fig:synth}
+\end{figure}
+
+\subsection{Inside California}
+
+Table~\ref{tab:county} and Figure~\ref{fig:county} report the county bite design. The first stage is very strong. A county whose 2023 fast-food wage was 10 percent below the state average saw its fast-food wage rise 2.1 points more after April 2024 (t = 13). There is no pre-trend in wages and the jump happens in 2024Q2. The bite therefore measures how hard the law hit.
+
+\begin{table}[H]
+\centering
+\small
+\caption{County bite design: effect of a 10 percent lower 2023 fast-food wage}
+\label{tab:county}
+\begin{tabular}{lccc}
+\toprule
+Outcome & Weighted & Unweighted & Weighted, pre-trend projected \\
+\midrule
+\input{\tabdir/table4_county_bite.tex}
+\bottomrule
+\end{tabular}
+\par\smallskip
+\parbox{0.9\textwidth}{\footnotesize Log points times 100, 46 California counties, 2022Q1 to 2026Q1, county and quarter fixed effects. Weights are 2023 county fast-food employment. Standard errors clustered by county in parentheses.}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{figure5_county_bite.pdf}
+\caption{County event studies: effect of a 10 percent lower 2023 fast-food wage by quarter with 95 percent confidence intervals clustered by county.}
+\label{fig:county}
+\end{figure}
+
+For employment the simple estimate says high-bite counties lost 1.4 percent more fast-food jobs per 10 percent of bite (t = $-3.6$). That gives an elasticity of about $-0.67$. Full-service jobs in the same counties did not move. But the event study shows that high-bite counties were already losing fast-food jobs relative to the others in 2022. The coefficients fall steadily from $+1.0$ in 2022Q1 to zero in 2023 and keep falling after the law at about the same pace. When I project that pre-trend forward the employment effect becomes $+0.35$ (standard error 0.45). The full-service and triple-difference estimates also swing a lot under the projected trend. So the county design confirms that the law raised wages most where it bit hardest. But it cannot tell a job loss apart from a trend that started before the law.
+
+\subsection{Robustness}
+
+Table~\ref{tab:robust} changes one choice at a time. The fast-food employment estimate against other states stays between $-2.3$ and $-3.2$ in every version. It never reaches the 10 percent level under the plain permutation test. Using only the 22 states that did not raise their own minimum wage gives the same answer. The wage effect is between $+5.3$ and $+9.2$ and is significant at about the 5 percent level everywhere. The triple difference is the fragile one. It goes from $+2.0$ when I add 2019 to the pre-period to $-3.2$ when I project California's pre-trend forward, and none of these values is significant. The placebo date test pretends the law came in 2022Q4 and uses only data before the real signing. It gives 0.07 for fast-food employment (p = 0.96), so the method does not find effects where there should be none.
+
+\begin{table}[H]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\caption{Robustness of the state-level estimates}
+\label{tab:robust}
+\begin{tabular}{lcccccc}
+\toprule
+ & \multicolumn{2}{c}{Fast-food employment} & \multicolumn{2}{c}{Triple difference} & \multicolumn{2}{c}{Fast-food weekly wage} \\
+\cmidrule(lr){2-3} \cmidrule(lr){4-5} \cmidrule(lr){6-7}
+Specification & Estimate & p & Estimate & p & Estimate & p \\
+\midrule
+\input{\tabdir/table5_robustness.tex}
+\bottomrule
+\end{tabular}
+\par\smallskip
+\parbox{0.95\textwidth}{\footnotesize Pooled post estimates in log points times 100 with permutation p-values. Each row changes one choice of the main specification in the first row.}
+\end{table}
+
+\section{Conclusions and limitations}
+
+The \$20 wage clearly raised fast-food pay in California. Weekly wages rose 5.5 to 7.7 percent more than in other states. Inside California they rose most in the low-wage counties where the law bit hardest. The employment answer depends on the comparison. Against other states fast-food employment fell about 3 percent with flat pre-trends, which matches Clemens et al. Against California's own full-service restaurants it did not fall at all, which matches Sosinskiy and Reich. Full-service wages did not rise, so I lean toward reading the full-service decline as a California restaurant slowdown rather than a spillover. If that is right the true effect is closer to zero than to $-3$ percent. But full-service jobs were already on a weaker path in 2022, so I cannot rule out a loss of up to about 3 percent. For my research question the answer is that the comparison group explains most of the disagreement. The same public data give anything from zero to about $-4$ percent depending on that one choice.
+
+The study has several limits.
+\begin{itemize}[leftmargin=*]
+\item \textbf{Measurement.} NAICS 722513 mixes covered chains with small restaurants that the law does not cover and misses covered coffee chains. This likely biases every estimate toward zero. Establishment data that identify chains, like those used by Melo et al.\ (2026), avoid this problem.
+\item \textbf{Wages and hours.} The weekly wage mixes hourly pay and hours. If employers cut hours instead of jobs my wage effect understates the raise and my employment counts miss the cut.
+\item \textbf{One treated state.} Permutation tests assume California is like a random draw from the states. California is much larger than most and its series is smoother, which is why the plain and studentized tests disagree. Neither is ideal.
+\item \textbf{Short and unusual pre-period.} The years before the law were shaped by the uneven recovery from the pandemic. That is why I start in 2022 and why the full-service and county pre-trends exist. Linear projections of these trends over two years are fragile and they flip some signs.
+\item \textbf{Other California shocks.} The state minimum wage also rose from \$15.50 to \$16 in January 2024. California's population and economy may also have grown at a different pace than the nation's, which is why Sosinskiy and Reich (2026) control for both. The triple difference removes shocks common to all restaurants but not shocks specific to fast food.
+\item \textbf{Data revisions.} QCEW numbers are revised. In my replication BLS revisions changed some 2025 values, and the most recent quarters here may change too.
+\end{itemize}
+Future work should use establishment-level data that separate covered chains from the rest and should look at hours and prices. Those would show whether employers adjusted on margins that a head count cannot see.
+
+\section*{References}
+\small
+\begin{description}[leftmargin=1.5em,labelindent=0pt,itemsep=1pt,font=\normalfont]
+\item Abadie, A. (2021). Using synthetic controls: Feasibility, data requirements, and methodological aspects. \emph{Journal of Economic Literature} 59(2), 391-425.
+\item Abadie, A., Diamond, A. and Hainmueller, J. (2010). Synthetic control methods for comparative case studies: Estimating the effect of California's tobacco control program. \emph{Journal of the American Statistical Association} 105(490), 493-505.
+\item Card, D. (1992). Using regional variation in wages to measure the effects of the federal minimum wage. \emph{Industrial and Labor Relations Review} 46(1), 22-37.
+\item Card, D. and Krueger, A. B. (1994). Minimum wages and employment: A case study of the fast-food industry in New Jersey and Pennsylvania. \emph{American Economic Review} 84(4), 772-793.
+\item Cengiz, D., Dube, A., Lindner, A. and Zipperer, B. (2019). The effect of minimum wages on low-wage jobs. \emph{Quarterly Journal of Economics} 134(3), 1405-1454.
+\item Clemens, J., Edwards, O., Meer, J. and Nguyen, J. D. (2025). Employment effects of California's fast food minimum wage: Evidence from the QCEW and QWI. NBER Working Paper 34033 (revised October 2026).
+\item Conley, T. G. and Taber, C. R. (2011). Inference with ``difference in differences'' with a small number of policy changes. \emph{Review of Economics and Statistics} 93(1), 113-125.
+\item Dube, A. (2026). Labor market effects of California's \$20 fast-food minimum wage. NBER Working Paper 35171.
+\item Dube, A., Lester, T. W. and Reich, M. (2010). Minimum wage effects across state borders: Estimates using contiguous counties. \emph{Review of Economics and Statistics} 92(4), 945-964.
+\item Ferman, B. and Pinto, C. (2019). Inference in differences-in-differences with few treated groups and heteroskedasticity. \emph{Review of Economics and Statistics} 101(3), 452-467.
+\item Melo, V. C., Neumark, D., Sigaud, L. and Wagner, G. A. (2026). We've got you covered: Establishment-level evidence on California's fast-food minimum wage. NBER Working Paper 35749.
+\item Neumark, D. and Wascher, W. (2000). Minimum wages and employment: A case study of the fast-food industry in New Jersey and Pennsylvania: Comment. \emph{American Economic Review} 90(5), 1362-1396.
+\item Sosinskiy, D. and Reich, M. (2026). Effects of a \$20 minimum wage: Evidence from granular data on wages, employment and prices. Institute for Research on Labor and Employment, University of California, Berkeley.
+\end{description}
+
+\normalsize
+\appendix
+\section{Placebo distribution}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{figure3_placebo_states.pdf}
+\caption{Pooled post estimate of the fast-food employment effect for California (red) and for each of the 50 placebo states, each estimated with the remaining states as controls.}
+\label{fig:placebo}
+\end{figure}
+
+\end{document}
